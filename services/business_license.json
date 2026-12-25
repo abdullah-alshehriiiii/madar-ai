@@ -1,0 +1,23 @@
+{
+  "service_id": "business_license",
+  "service_name_ar": "طلب ترخيص منشأة / سجل تجاري",
+  "required_fields": [
+    {"key": "owner_name", "label_ar": "اسم المالك"},
+    {"key": "cr_number", "label_ar": "رقم السجل التجاري"},
+    {"key": "activity", "label_ar": "النشاط التجاري"},
+    {"key": "issue_date", "label_ar": "تاريخ إصدار السجل"},
+    {"key": "expiry_date", "label_ar": "تاريخ انتهاء السجل"},
+    {"key": "capital", "label_ar": "رأس المال"}
+  ],
+  "required_documents": [
+    {"key": "id_copy", "label_ar": "صورة هوية المالك"},
+    {"key": "cr_copy", "label_ar": "صورة السجل التجاري"},
+    {"key": "lease_contract", "label_ar": "عقد الإيجار الموثّق"}
+  ],
+  "consistency_rules": [
+    {"type": "date_order", "before": "issue_date", "after": "expiry_date", "label_ar": "تاريخ الإصدار يسبق تاريخ الانتهاء"},
+    {"type": "positive", "field": "capital", "label_ar": "رأس المال رقم موجب"},
+    {"type": "match_doc_name", "field": "owner_name", "doc": "id_copy", "label_ar": "اسم المالك يطابق الهوية"},
+    {"type": "match_doc_field", "field": "cr_number", "doc": "cr_copy", "doc_key": "cr_on_doc", "label_ar": "رقم السجل يطابق صورة السجل التجاري"}
+  ]
+}

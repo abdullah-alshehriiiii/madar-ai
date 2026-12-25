@@ -1,0 +1,23 @@
+{
+  "service_id": "employment_match",
+  "service_name_ar": "طلب توظيف / مطابقة مؤهلات",
+  "required_fields": [
+    {"key": "applicant_name", "label_ar": "اسم المتقدّم"},
+    {"key": "national_id", "label_ar": "رقم الهوية الوطنية"},
+    {"key": "job_title", "label_ar": "الوظيفة المتقدّم لها"},
+    {"key": "required_degree", "label_ar": "المؤهل المطلوب للوظيفة"},
+    {"key": "applicant_degree", "label_ar": "مؤهل المتقدّم"},
+    {"key": "experience_years", "label_ar": "سنوات الخبرة"}
+  ],
+  "required_documents": [
+    {"key": "id_copy", "label_ar": "صورة الهوية الوطنية"},
+    {"key": "degree_cert", "label_ar": "شهادة المؤهل الدراسي"},
+    {"key": "cv", "label_ar": "السيرة الذاتية"}
+  ],
+  "consistency_rules": [
+    {"type": "positive", "field": "experience_years", "label_ar": "سنوات الخبرة قيمة منطقية"},
+    {"type": "fields_equal", "a": "required_degree", "b": "applicant_degree", "label_ar": "مؤهل المتقدّم يطابق المؤهل المطلوب"},
+    {"type": "match_doc_name", "field": "applicant_name", "doc": "id_copy", "label_ar": "اسم المتقدّم يطابق الهوية"},
+    {"type": "match_doc_field", "field": "applicant_degree", "doc": "degree_cert", "doc_key": "degree_on_doc", "label_ar": "المؤهل المُدخل يطابق الشهادة المرفقة"}
+  ]
+}

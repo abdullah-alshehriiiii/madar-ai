@@ -1,0 +1,23 @@
+{
+  "service_id": "insurance_claim",
+  "service_name_ar": "طلب تعويض تأميني (مركبات / صحي)",
+  "required_fields": [
+    {"key": "applicant_name", "label_ar": "اسم مقدّم الطلب"},
+    {"key": "policy_number", "label_ar": "رقم وثيقة التأمين"},
+    {"key": "incident_date", "label_ar": "تاريخ الحادث"},
+    {"key": "claim_amount", "label_ar": "المبلغ المطالب به"},
+    {"key": "policy_start", "label_ar": "بداية سريان الوثيقة"},
+    {"key": "policy_end", "label_ar": "نهاية سريان الوثيقة"}
+  ],
+  "required_documents": [
+    {"key": "id_copy", "label_ar": "صورة الهوية الوطنية"},
+    {"key": "incident_report", "label_ar": "تقرير الحادث"},
+    {"key": "invoices", "label_ar": "الفواتير المطلوب تعويضها"}
+  ],
+  "consistency_rules": [
+    {"type": "date_in_range", "date": "incident_date", "start": "policy_start", "end": "policy_end", "label_ar": "تاريخ الحادث ضمن فترة سريان الوثيقة"},
+    {"type": "positive", "field": "claim_amount", "label_ar": "المبلغ المطالب به رقم موجب"},
+    {"type": "match_doc_name", "field": "applicant_name", "doc": "id_copy", "label_ar": "اسم مقدّم الطلب يطابق الهوية"},
+    {"type": "match_doc_field", "field": "claim_amount", "doc": "invoices", "doc_key": "amount_on_doc", "label_ar": "المبلغ المطالب به يطابق إجمالي الفواتير"}
+  ]
+}

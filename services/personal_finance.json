@@ -1,0 +1,24 @@
+{
+  "service_id": "personal_finance",
+  "service_name_ar": "طلب تمويل شخصي / عقاري",
+  "required_fields": [
+    {"key": "applicant_name", "label_ar": "اسم مقدّم الطلب"},
+    {"key": "national_id", "label_ar": "رقم الهوية الوطنية"},
+    {"key": "monthly_salary", "label_ar": "الراتب الشهري"},
+    {"key": "finance_amount", "label_ar": "مبلغ التمويل المطلوب"},
+    {"key": "iban", "label_ar": "رقم الآيبان"},
+    {"key": "iban_name", "label_ar": "اسم صاحب الحساب"}
+  ],
+  "required_documents": [
+    {"key": "id_copy", "label_ar": "صورة الهوية الوطنية"},
+    {"key": "salary_certificate", "label_ar": "تعريف بالراتب"},
+    {"key": "bank_statement", "label_ar": "كشف حساب بنكي"}
+  ],
+  "consistency_rules": [
+    {"type": "positive", "field": "finance_amount", "label_ar": "مبلغ التمويل رقم موجب"},
+    {"type": "positive", "field": "monthly_salary", "label_ar": "الراتب الشهري رقم موجب"},
+    {"type": "fields_equal", "a": "applicant_name", "b": "iban_name", "label_ar": "اسم مقدّم الطلب يطابق اسم صاحب الحساب"},
+    {"type": "match_doc_name", "field": "applicant_name", "doc": "id_copy", "label_ar": "اسم مقدّم الطلب يطابق الهوية"},
+    {"type": "match_doc_field", "field": "monthly_salary", "doc": "salary_certificate", "doc_key": "salary_on_doc", "label_ar": "الراتب المُدخل يطابق تعريف الراتب"}
+  ]
+}
